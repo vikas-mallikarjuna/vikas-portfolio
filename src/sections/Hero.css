@@ -183,3 +183,14 @@
     justify-content: center;
   }
 }
+
+/* Desktop and tablet (1024px and above) */
+@media (min-width: 1024px) {
+  .hero-content {
+    margin-bottom: 100px;
+  }
+
+  .hero-scroll {
+    bottom: 60px;
+  }
+}
