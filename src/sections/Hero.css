@@ -1,11 +1,13 @@
 .hero {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
   padding-top: 80px;
+  padding-bottom: 60px;
 }
 
 .hero-bg {
@@ -102,27 +104,23 @@
   flex-wrap: wrap;
 }
 
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
 .hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   color: var(--text-tertiary);
   font-size: 0.875rem;
+  margin-top: 60px;
   z-index: 10;
-}
-
-.hero-content {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-  margin-bottom: 80px;
-  position: relative;
-  z-index: 1;
 }
 
 .scroll-indicator {
@@ -186,11 +184,7 @@
 
 /* Desktop and tablet (1024px and above) */
 @media (min-width: 1024px) {
-  .hero-content {
-    margin-bottom: 100px;
-  }
-
   .hero-scroll {
-    bottom: 60px;
+    margin-top: 80px;
   }
 }
