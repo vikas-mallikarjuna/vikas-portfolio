@@ -1,0 +1,157 @@
+.about {
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.about-code-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  z-index: 2;
+  text-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
+}
+
+.code-bracket {
+  color: var(--accent-primary);
+}
+
+.code-slash {
+  color: var(--accent-secondary);
+}
+
+.about-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid;
+  border-radius: 50%;
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.ring-1 {
+  width: 120px;
+  height: 120px;
+  border-color: rgba(0, 217, 255, 0.3);
+  animation-delay: 0s;
+}
+
+.ring-2 {
+  width: 200px;
+  height: 200px;
+  border-color: rgba(124, 58, 237, 0.3);
+  animation-delay: 0.5s;
+}
+
+.ring-3 {
+  width: 280px;
+  height: 280px;
+  border-color: rgba(0, 217, 255, 0.15);
+  animation-delay: 1s;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@media (max-width: 1024px) {
+  .about-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-decoration {
+    order: -1;
+  }
+
+  .about-visual {
+    width: 200px;
+    height: 200px;
+  }
+
+  .about-code-icon {
+    font-size: 2.5rem;
+  }
+
+  .ring-1 {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ring-2 {
+    width: 140px;
+    height: 140px;
+  }
+
+  .ring-3 {
+    width: 200px;
+    height: 200px;
+  }
+}

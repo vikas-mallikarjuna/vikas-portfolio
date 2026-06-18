@@ -1,0 +1,125 @@
+.collaboration {
+  position: relative;
+}
+
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.collab-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.collab-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.collab-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 40px rgba(0, 217, 255, 0.15);
+}
+
+.collab-card:hover::before {
+  transform: scaleX(1);
+}
+
+.collab-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  background: rgba(0, 217, 255, 0.1);
+  border-radius: 50%;
+  font-size: 1.75rem;
+  color: var(--accent-primary);
+  transition: all 0.4s ease;
+}
+
+.collab-card:hover .collab-icon {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  transform: scale(1.1);
+}
+
+.collab-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.collab-card:hover .collab-title {
+  color: var(--text-primary);
+}
+
+.collab-hover-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(0, 217, 255, 0.1) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.collab-card:hover .collab-hover-effect {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .collab-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .collab-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .collab-card {
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .collab-icon {
+    margin: 0;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .collab-title {
+    font-size: 1rem;
+  }
+}
