@@ -49,8 +49,8 @@ function Navbar({ activeSection }) {
           className="navbar-logo"
           onClick={(e) => handleNavClick(e, 'hero')}
         >
-          <span className="logo-text">Vicky</span>
-          <span className="logo-dot">..</span>
+          <span className="logo-text">VM</span>
+          <span className="logo-dot"></span>
         </a>
 
         <ul className="navbar-links">
